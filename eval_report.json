@@ -1,0 +1,145 @@
+{
+  "checks": [
+    {
+      "actual": {
+        "findings_by_type": {
+          "over_broad_grant": 3,
+          "unused_grant": 1,
+          "used_beyond_grant": 3
+        },
+        "grants": 5,
+        "scopes_kept": 7,
+        "scopes_removed": 3,
+        "total_findings": 7,
+        "usage_events": 13,
+        "workloads": 3
+      },
+      "expected": {
+        "findings_by_type": {
+          "over_broad_grant": 3,
+          "unused_grant": 1,
+          "used_beyond_grant": 3
+        },
+        "grants": 5,
+        "scopes_kept": 7,
+        "scopes_removed": 3,
+        "total_findings": 7,
+        "usage_events": 13,
+        "workloads": 3
+      },
+      "name": "summary",
+      "passed": true
+    },
+    {
+      "actual": {
+        "b4": "expired",
+        "s5": "revoked",
+        "s6": "out-of-scope"
+      },
+      "expected": {
+        "b4": "expired",
+        "s5": "revoked",
+        "s6": "out-of-scope"
+      },
+      "name": "beyond_grant_reasons",
+      "passed": true
+    },
+    {
+      "actual": {
+        "billing-agent": [
+          "invoice:read",
+          "invoice:refund"
+        ],
+        "research-agent": [
+          "docs:read",
+          "web:search"
+        ],
+        "support-agent": [
+          "customer:export",
+          "ticket:comment",
+          "ticket:read"
+        ]
+      },
+      "expected": {
+        "billing-agent": [
+          "invoice:read",
+          "invoice:refund"
+        ],
+        "research-agent": [
+          "docs:read",
+          "web:search"
+        ],
+        "support-agent": [
+          "customer:export",
+          "ticket:comment",
+          "ticket:read"
+        ]
+      },
+      "name": "proposed_scopes_by_workload",
+      "passed": true
+    },
+    {
+      "actual": {
+        "billing-agent": [
+          "payment:charge"
+        ],
+        "research-agent": [
+          "code:execute"
+        ],
+        "support-agent": [
+          "customer:read"
+        ]
+      },
+      "expected": {
+        "billing-agent": [
+          "payment:charge"
+        ],
+        "research-agent": [
+          "code:execute"
+        ],
+        "support-agent": [
+          "customer:read"
+        ]
+      },
+      "name": "removed_scopes_by_workload",
+      "passed": true
+    },
+    {
+      "actual": [
+        "over_broad_grant",
+        "unused_grant",
+        "used_beyond_grant"
+      ],
+      "expected": [
+        "over_broad_grant",
+        "unused_grant",
+        "used_beyond_grant"
+      ],
+      "name": "finding_types_present",
+      "passed": true
+    },
+    {
+      "actual": "{\"findings\": [{\"evidence\": \"granted but never used validly\", \"scope\": \"payment:charge\", \"type\": \"over_broad_grant\", \"workload_id\": \"billing-agent\"}, {\"evidence\": \"granted but never used validly\", \"scope\": \"code:execute\", \"type\": \"over_broad_grant\", \"workload_id\": \"research-agent\"}, {\"evidence\": \"granted but never used validly\", \"scope\": \"customer:read\", \"type\": \"over_broad_grant\", \"workload_id\": \"support-agent\"}, {\"evidence\": \"no scope on this grant was used validly in its window\", \"grant_id\": \"g-research-code\", \"scopes\": [\"code:execute\"], \"type\": \"unused_grant\", \"workload_id\": \"research-agent\"}, {\"event_id\": \"b4\", \"occurred_at\": \"2026-12-05T00:00:00Z\", \"reason\": \"expired\", \"scope\": \"invoice:read\", \"type\": \"used_beyond_grant\", \"workload_id\": \"billing-agent\"}, {\"event_id\": \"s5\", \"occurred_at\": \"2026-11-20T00:00:00Z\", \"reason\": \"revoked\", \"scope\": \"customer:export\", \"type\": \"used_beyond_grant\", \"workload_id\": \"support-agent\"}, {\"event_id\": \"s6\", \"occurred_at\": \"2026-11-08T00:00:00Z\", \"reason\": \"out-of-scope\", \"scope\": \"ticket:delete\", \"type\": \"used_beyond_grant\", \"workload_id\": \"support-agent\"}], \"least_privilege_diff\": [{\"current_scopes\": [\"invoice:read\", \"invoice:refund\", \"payment:charge\"], \"kept\": [{\"evidence\": {\"covering_grants\": [\"g-billing-main\"], \"first_used\": \"2026-11-05T00:00:00Z\", \"last_used\": \"2026-11-06T00:00:00Z\", \"valid_use_count\": 2}, \"scope\": \"invoice:read\"}, {\"evidence\": {\"covering_grants\": [\"g-billing-main\"], \"first_used\": \"2026-11-07T00:00:00Z\", \"last_used\": \"2026-11-07T00:00:00Z\", \"valid_use_count\": 1}, \"scope\": \"invoice:refund\"}], \"proposed_scopes\": [\"invoice:read\", \"invoice:refund\"], \"removed\": [{\"evidence\": {\"covering_grants\": [\"g-billing-main\"], \"reason\": \"never_used_validly\", \"valid_use_count\": 0}, \"scope\": \"payment:charge\"}], \"requires_review\": [\"invoice:read\"], \"workload_id\": \"billing-agent\"}, {\"current_scopes\": [\"code:execute\", \"docs:read\", \"web:search\"], \"kept\": [{\"evidence\": {\"covering_grants\": [\"g-research-main\"], \"first_used\": \"2026-11-07T00:00:00Z\", \"last_used\": \"2026-11-07T00:00:00Z\", \"valid_use_count\": 1}, \"scope\": \"docs:read\"}, {\"evidence\": {\"covering_grants\": [\"g-research-main\"], \"first_used\": \"2026-11-05T00:00:00Z\", \"last_used\": \"2026-11-06T00:00:00Z\", \"valid_use_count\": 2}, \"scope\": \"web:search\"}], \"proposed_scopes\": [\"docs:read\", \"web:search\"], \"removed\": [{\"evidence\": {\"covering_grants\": [\"g-research-code\"], \"reason\": \"never_used_validly\", \"valid_use_count\": 0}, \"scope\": \"code:execute\"}], \"requires_review\": [], \"workload_id\": \"research-agent\"}, {\"current_scopes\": [\"customer:export\", \"customer:read\", \"ticket:comment\", \"ticket:read\"], \"kept\": [{\"evidence\": {\"covering_grants\": [\"g-support-export\"], \"first_used\": \"2026-11-10T00:00:00Z\", \"last_used\": \"2026-11-10T00:00:00Z\", \"valid_use_count\": 1}, \"scope\": \"customer:export\"}, {\"evidence\": {\"covering_grants\": [\"g-support-main\"], \"first_used\": \"2026-11-07T00:00:00Z\", \"last_used\": \"2026-11-07T00:00:00Z\", \"valid_use_count\": 1}, \"scope\": \"ticket:comment\"}, {\"evidence\": {\"covering_grants\": [\"g-support-main\"], \"first_used\": \"2026-11-05T00:00:00Z\", \"last_used\": \"2026-11-06T00:00:00Z\", \"valid_use_count\": 2}, \"scope\": \"ticket:read\"}], \"proposed_scopes\": [\"customer:export\", \"ticket:comment\", \"ticket:read\"], \"removed\": [{\"evidence\": {\"covering_grants\": [\"g-support-main\"], \"reason\": \"never_used_validly\", \"valid_use_count\": 0}, \"scope\": \"customer:read\"}], \"requires_review\": [\"customer:export\", \"ticket:delete\"], \"workload_id\": \"support-agent\"}], \"summary\": {\"findings_by_type\": {\"over_broad_grant\": 3, \"unused_grant\": 1, \"used_beyond_grant\": 3}, \"grants\": 5, \"scopes_kept\": 7, \"scopes_removed\": 3, \"total_findings\": 7, \"usage_events\": 13, \"workloads\": 3}}",
+      "expected": "{\"findings\": [{\"evidence\": \"granted but never used validly\", \"scope\": \"payment:charge\", \"type\": \"over_broad_grant\", \"workload_id\": \"billing-agent\"}, {\"evidence\": \"granted but never used validly\", \"scope\": \"code:execute\", \"type\": \"over_broad_grant\", \"workload_id\": \"research-agent\"}, {\"evidence\": \"granted but never used validly\", \"scope\": \"customer:read\", \"type\": \"over_broad_grant\", \"workload_id\": \"support-agent\"}, {\"evidence\": \"no scope on this grant was used validly in its window\", \"grant_id\": \"g-research-code\", \"scopes\": [\"code:execute\"], \"type\": \"unused_grant\", \"workload_id\": \"research-agent\"}, {\"event_id\": \"b4\", \"occurred_at\": \"2026-12-05T00:00:00Z\", \"reason\": \"expired\", \"scope\": \"invoice:read\", \"type\": \"used_beyond_grant\", \"workload_id\": \"billing-agent\"}, {\"event_id\": \"s5\", \"occurred_at\": \"2026-11-20T00:00:00Z\", \"reason\": \"revoked\", \"scope\": \"customer:export\", \"type\": \"used_beyond_grant\", \"workload_id\": \"support-agent\"}, {\"event_id\": \"s6\", \"occurred_at\": \"2026-11-08T00:00:00Z\", \"reason\": \"out-of-scope\", \"scope\": \"ticket:delete\", \"type\": \"used_beyond_grant\", \"workload_id\": \"support-agent\"}], \"least_privilege_diff\": [{\"current_scopes\": [\"invoice:read\", \"invoice:refund\", \"payment:charge\"], \"kept\": [{\"evidence\": {\"covering_grants\": [\"g-billing-main\"], \"first_used\": \"2026-11-05T00:00:00Z\", \"last_used\": \"2026-11-06T00:00:00Z\", \"valid_use_count\": 2}, \"scope\": \"invoice:read\"}, {\"evidence\": {\"covering_grants\": [\"g-billing-main\"], \"first_used\": \"2026-11-07T00:00:00Z\", \"last_used\": \"2026-11-07T00:00:00Z\", \"valid_use_count\": 1}, \"scope\": \"invoice:refund\"}], \"proposed_scopes\": [\"invoice:read\", \"invoice:refund\"], \"removed\": [{\"evidence\": {\"covering_grants\": [\"g-billing-main\"], \"reason\": \"never_used_validly\", \"valid_use_count\": 0}, \"scope\": \"payment:charge\"}], \"requires_review\": [\"invoice:read\"], \"workload_id\": \"billing-agent\"}, {\"current_scopes\": [\"code:execute\", \"docs:read\", \"web:search\"], \"kept\": [{\"evidence\": {\"covering_grants\": [\"g-research-main\"], \"first_used\": \"2026-11-07T00:00:00Z\", \"last_used\": \"2026-11-07T00:00:00Z\", \"valid_use_count\": 1}, \"scope\": \"docs:read\"}, {\"evidence\": {\"covering_grants\": [\"g-research-main\"], \"first_used\": \"2026-11-05T00:00:00Z\", \"last_used\": \"2026-11-06T00:00:00Z\", \"valid_use_count\": 2}, \"scope\": \"web:search\"}], \"proposed_scopes\": [\"docs:read\", \"web:search\"], \"removed\": [{\"evidence\": {\"covering_grants\": [\"g-research-code\"], \"reason\": \"never_used_validly\", \"valid_use_count\": 0}, \"scope\": \"code:execute\"}], \"requires_review\": [], \"workload_id\": \"research-agent\"}, {\"current_scopes\": [\"customer:export\", \"customer:read\", \"ticket:comment\", \"ticket:read\"], \"kept\": [{\"evidence\": {\"covering_grants\": [\"g-support-export\"], \"first_used\": \"2026-11-10T00:00:00Z\", \"last_used\": \"2026-11-10T00:00:00Z\", \"valid_use_count\": 1}, \"scope\": \"customer:export\"}, {\"evidence\": {\"covering_grants\": [\"g-support-main\"], \"first_used\": \"2026-11-07T00:00:00Z\", \"last_used\": \"2026-11-07T00:00:00Z\", \"valid_use_count\": 1}, \"scope\": \"ticket:comment\"}, {\"evidence\": {\"covering_grants\": [\"g-support-main\"], \"first_used\": \"2026-11-05T00:00:00Z\", \"last_used\": \"2026-11-06T00:00:00Z\", \"valid_use_count\": 2}, \"scope\": \"ticket:read\"}], \"proposed_scopes\": [\"customer:export\", \"ticket:comment\", \"ticket:read\"], \"removed\": [{\"evidence\": {\"covering_grants\": [\"g-support-main\"], \"reason\": \"never_used_validly\", \"valid_use_count\": 0}, \"scope\": \"customer:read\"}], \"requires_review\": [\"customer:export\", \"ticket:delete\"], \"workload_id\": \"support-agent\"}], \"summary\": {\"findings_by_type\": {\"over_broad_grant\": 3, \"unused_grant\": 1, \"used_beyond_grant\": 3}, \"grants\": 5, \"scopes_kept\": 7, \"scopes_removed\": 3, \"total_findings\": 7, \"usage_events\": 13, \"workloads\": 3}}",
+      "name": "deterministic_rerun",
+      "passed": true
+    }
+  ],
+  "checks_passed": 6,
+  "checks_total": 6,
+  "fixture": "sample_data: 3 workloads, 5 grants, 13 usage events",
+  "passed": true,
+  "summary": {
+    "findings_by_type": {
+      "over_broad_grant": 3,
+      "unused_grant": 1,
+      "used_beyond_grant": 3
+    },
+    "grants": 5,
+    "scopes_kept": 7,
+    "scopes_removed": 3,
+    "total_findings": 7,
+    "usage_events": 13,
+    "workloads": 3
+  }
+}
