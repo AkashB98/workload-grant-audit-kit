@@ -1,0 +1,80 @@
+[
+  {
+    "event_id": "s1",
+    "occurred_at": "2026-11-05T00:00:00Z",
+    "scope": "ticket:read",
+    "workload_id": "support-agent"
+  },
+  {
+    "event_id": "s2",
+    "occurred_at": "2026-11-06T00:00:00Z",
+    "scope": "ticket:read",
+    "workload_id": "support-agent"
+  },
+  {
+    "event_id": "s3",
+    "occurred_at": "2026-11-07T00:00:00Z",
+    "scope": "ticket:comment",
+    "workload_id": "support-agent"
+  },
+  {
+    "event_id": "s4",
+    "occurred_at": "2026-11-10T00:00:00Z",
+    "scope": "customer:export",
+    "workload_id": "support-agent"
+  },
+  {
+    "event_id": "s5",
+    "occurred_at": "2026-11-20T00:00:00Z",
+    "scope": "customer:export",
+    "workload_id": "support-agent"
+  },
+  {
+    "event_id": "s6",
+    "occurred_at": "2026-11-08T00:00:00Z",
+    "scope": "ticket:delete",
+    "workload_id": "support-agent"
+  },
+  {
+    "event_id": "b1",
+    "occurred_at": "2026-11-05T00:00:00Z",
+    "scope": "invoice:read",
+    "workload_id": "billing-agent"
+  },
+  {
+    "event_id": "b2",
+    "occurred_at": "2026-11-06T00:00:00Z",
+    "scope": "invoice:read",
+    "workload_id": "billing-agent"
+  },
+  {
+    "event_id": "b3",
+    "occurred_at": "2026-11-07T00:00:00Z",
+    "scope": "invoice:refund",
+    "workload_id": "billing-agent"
+  },
+  {
+    "event_id": "b4",
+    "occurred_at": "2026-12-05T00:00:00Z",
+    "scope": "invoice:read",
+    "workload_id": "billing-agent"
+  },
+  {
+    "event_id": "r1",
+    "occurred_at": "2026-11-05T00:00:00Z",
+    "scope": "web:search",
+    "workload_id": "research-agent"
+  },
+  {
+    "event_id": "r2",
+    "occurred_at": "2026-11-06T00:00:00Z",
+    "scope": "web:search",
+    "workload_id": "research-agent"
+  },
+  {
+    "event_id": "r3",
+    "occurred_at": "2026-11-07T00:00:00Z",
+    "scope": "docs:read",
+    "workload_id": "research-agent"
+  }
+]
